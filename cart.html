@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart using Closure</title>
+</head>
+
+<body>
+
+    <h2>Shopping Cart System</h2>
+
+    <button onclick="cart.addItem()">Add Item</button>
+
+    <button onclick="cart.removeItem()">Remove Item</button>
+
+    <button onclick="cart.displayCount()">Display Count</button>
+
+    <p id="output"></p>
+
+<script>
+
+function shoppingCart() {
+
+    // Private Variable
+    let count = 0;
+
+    return {
+
+        // Add Item
+        addItem: function() {
+
+            count++;
+
+            document.getElementById("output").innerHTML =
+            "Item Added Successfully";
+        },
+
+        // Remove Item
+        removeItem: function() {
+
+            if(count > 0) {
+
+                count--;
+
+                document.getElementById("output").innerHTML =
+                "Item Removed Successfully";
+            }
+            else {
+
+                document.getElementById("output").innerHTML =
+                "Cart is Empty";
+            }
+        },
+
+        // Display Total Items
+        displayCount: function() {
+
+            document.getElementById("output").innerHTML =
+            "Total Items in Cart = " + count;
+        }
+    };
+}
+
+// Create Cart Object
+const cart = shoppingCart();
+
+</script>
+
+</body>
+</html>
